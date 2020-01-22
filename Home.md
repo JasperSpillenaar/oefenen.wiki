@@ -7,3 +7,8 @@ $html = $this->renderView('default/mypdf.html.twig', [
 <a href="{{ path('default') }}></a>
 
 via ba
+
+$html = $this->renderView('default/mypdf.html.twig', [
+            'bestelling' =>  $this->getDoctrine()->getRepository(Bestelling::class)->findAll(),
+            'product' => $this->getDoctrine()->getRepository(Product::class)->findAll()
+        ]);
